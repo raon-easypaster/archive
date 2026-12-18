@@ -36,12 +36,6 @@
             color: var(--text-color);
             line-height: 1.6;
             font-size: 15px;
-            padding-top: 60px; /* 고정 네비게이션 바 높이만큼 여백 추가 */
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px; /* 앵커 링크 이동 시 메뉴바에 가려지지 않도록 여백 설정 */
         }
 
         h1, h2, h3, h4 {
@@ -225,6 +219,7 @@
 
         td.center { text-align: center; }
         td.right { text-align: right; }
+        .pending { color: #bbb; font-weight: normal; font-family: 'Noto Sans KR', sans-serif; font-size: 0.9em; }
         td.number { font-family: 'Courier New', monospace; font-weight: bold; text-align: right; }
 
         tr:hover {
@@ -294,7 +289,7 @@
         /* Buttons (No Print) */
         .btn-download {
             position: fixed;
-            bottom: 30px; /* 메뉴바와 겹치지 않도록 모바일/PC 모두 우측 하단으로 이동 */
+            top: 20px;
             right: 20px;
             background-color: var(--primary-color);
             color: white;
@@ -312,6 +307,29 @@
         .btn-download:hover {
             background-color: #3e2723;
         }
+
+
+        /* 부록: 10년 통계 */
+        #stats {
+            --surface-1: #ffffff; --border: #e7ddd8; --st-text: #2b211e; --st-sub: #6d625e; --grid: #ece6e3;
+            --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
+        }
+        .st-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 10px; }
+        .st-tile { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+        .st-tile .label { font-size: 0.8rem; color: var(--st-sub); }
+        .st-tile .value { font-size: 1.6rem; font-weight: 700; color: var(--st-text); line-height: 1.25; margin-top: 2px; }
+        .st-tile .value small { font-size: 0.85rem; font-weight: 500; color: var(--st-sub); }
+        .st-tile .delta { font-size: 0.8rem; color: var(--st-sub); margin-top: 2px; }
+        .st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+        .st-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 8px; }
+        .st-card h4 { font-size: 1.05rem; margin-bottom: 0; }
+        .st-card .desc { font-size: 0.8rem; color: var(--st-sub); margin-bottom: 6px; }
+        .st-chart { position: relative; height: 250px; }
+        #st-table td, #st-table th { text-align: right; white-space: nowrap; font-size: 0.78rem; padding: 4px 6px; }
+        #st-table td:first-child, #st-table th:first-child { text-align: left; }
+        .st-notes { font-size: 0.82rem; color: var(--st-sub); }
+        .st-notes li { margin: 3px 0 3px 16px; }
+        @media (max-width: 560px) { .st-grid { grid-template-columns: 1fr; } }
 
         /* PDF & Print Specifics */
         @media print {
@@ -366,139 +384,16 @@
             }
         }
 
-        /* Top Fixed Navbar & Hamburger Menu */
-        .top-navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 60px;
-            background-color: var(--white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-            z-index: 2000;
-        }
-
-        .navbar-brand a {
-            text-decoration: none;
-            color: var(--primary-color);
-            font-weight: 700;
-            font-family: 'Noto Serif KR', serif;
-            font-size: 1.1rem;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-            padding: 0;
-            margin: 0;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        .hamburger {
-            display: none; /* PC에서는 숨김 */
-            flex-direction: column;
-            cursor: pointer;
-            gap: 5px;
-            z-index: 2001; /* 모바일 메뉴 패널보다 위에 있도록 설정 */
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background-color: var(--primary-color);
-            border-radius: 3px;
-            transition: all 0.3s ease-in-out;
-        }
-
-        /* Hamburger Toggle Animation (X 모양으로 변환) */
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(8px) rotate(45deg);
-        }
-        .hamburger.open span:nth-child(2) {
-            opacity: 0;
-        }
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-8px) rotate(-45deg);
-        }
-
-        /* Responsive Mobile Menu */
+        /* Responsive */
         @media (max-width: 768px) {
             header h1 { font-size: 1.8rem; }
             section { padding: 20px; }
             .scripture-box { width: 100%; }
-            .btn-download { bottom: 20px; right: 20px; }
-
-            .hamburger {
-                display: flex; /* 모바일에서 햄버거 아이콘 표시 */
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%; /* 초기 상태: 화면 오른쪽 밖으로 숨김 */
-                background-color: var(--white);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                width: 200px;
-                height: 100vh;
-                box-shadow: -2px 0 10px rgba(0,0,0,0.1);
-                transition: right 0.3s ease-in-out;
-                gap: 25px;
-                padding-top: 60px;
-                z-index: 1999;
-            }
-
-            .nav-links.active {
-                right: 0; /* 클래스가 추가되면 화면 안으로 슬라이드인 */
-            }
-            
-            .nav-links a {
-                font-size: 1.2rem;
-            }
+            .btn-download { bottom: 20px; top: auto; right: 20px; }
         }
     </style>
 </head>
 <body>
-
-<!-- 상단 고정 네비게이션 바 -->
-<nav class="top-navbar no-print">
-    <div class="navbar-brand">
-        <a href="#">2026 라온동행교회 총회록</a>
-    </div>
-    <!-- 햄버거 아이콘 뼈대 -->
-    <div class="hamburger" id="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    <!-- 모바일 및 PC 메뉴 링크 -->
-    <ul class="nav-links" id="nav-links">
-        <li><a href="#worship" class="nav-item">개회예배</a></li>
-        <li><a href="#meeting" class="nav-item">본회의</a></li>
-        <li><a href="#members" class="nav-item">회원명단</a></li>
-        <li><a href="#report-2026" class="nav-item">2026 보고</a></li>
-        <li><a href="#finance" class="nav-item">재정결산</a></li>
-        <li><a href="#plan-2027" class="nav-item">2027 계획</a></li>
-    </ul>
-</nav>
 
 <!-- Download Button -->
 <button class="btn-download no-print" onclick="downloadPDF()" data-html2canvas-ignore="true">
@@ -527,6 +422,7 @@
             <li><a href="#report-2026">2026 보고</a></li>
             <li><a href="#finance">재정결산</a></li>
             <li><a href="#plan-2027">2027 계획</a></li>
+            <li><a href="#stats">10년 통계</a></li>
         </ul>
     </nav>
 
@@ -590,7 +486,7 @@
         </div>
 
         <div class="keep-together">
-            <h3>2. 준회원 및 교회학교 (총 10명)</h3>
+            <h3>2. 준회원 및 교회학교 (총 9명)</h3>
             <div class="table-responsive">
                 <table>
                     <tr>
@@ -600,24 +496,24 @@
                     </tr>
                     <tr>
                         <td class="center"><strong>준회원</strong></td>
-                        <td>(남) 김영환 이형주<br>(여) 원유정</td>
-                        <td class="center">3명</td>
+                        <td>(남) 김영환 이형주</td>
+                        <td class="center">2명</td>
                     </tr>
                     <tr>
                         <td class="center"><strong>교회학교</strong></td>
-                        <td>(남) 이윤준(5) 이윤한(5)<br>(여) 안지율(7) 최아란(13) 이다예(14) 오승하(15) 이주예(16)</td>
+                        <td>(남) 이윤준(6) 이윤한(6)<br>(여) 안지율(8) 최아란(14) 이다예(15) 오승하(16) 이주예(17)</td>
                         <td class="center">7명</td>
                     </tr>
                     <tr style="background-color: #eceff1;">
                         <td colspan="2" class="center"><strong>총 재적 인원</strong></td>
-                        <td class="center"><strong>28명</strong></td>
+                        <td class="center"><strong>27명</strong></td>
                     </tr>
                 </table>
             </div>
         </div>
     </section>
 
-    <!-- 4. 2026년 교회보고 -->
+    <!-- 4. 2025년 교회보고 -->
     <section id="report-2026" class="print-page-break">
         <h2>Ⅳ. 2026년도 교회보고</h2>
 
@@ -626,8 +522,8 @@
             <ul>
                 <li><strong>교역자:</strong> 이광복 목사 (1명)</li>
                 <li><strong>후원선교사 (7가정):</strong> 김병훈/이정아(미얀마), 손현성/이경호(동티모르), 오소원/유수연(중국), 김종한/김윤숙(라오스), 한이삭/변찬은(헝가리), 이정형/김소연(몽골), 전민수/이은영(방글라데시)</li>
-                <li><strong>교회학교:</strong> 유치부(3), 유년부(0), 초등부(0), 중등부(3), 고등부(1) / 합계 7명</li>
-                <li><strong>신급 분포:</strong> 구도인(3), 세례인(18) / 합계 21명 (유아/유소년 세례 3명 포함)</li>
+                <li><strong>교회학교:</strong> 유치부(2), 유년부(1), 초등부(0), 중등부(3), 고등부(1) / 합계 7명</li>
+                <li><strong>신급 분포:</strong> 구도인(2), 세례인(18) / 합계 20명 (유아/유소년 세례 3명 포함)</li>
             </ul>
         </div>
 
@@ -635,7 +531,7 @@
             <h3>2. 예배 및 예식 보고</h3>
             <ul>
                 <li><strong>예배:</strong> 주일예배 52회(부활, 맥추, 추수), 성탄축하예배 1회, 송구영신예배 1회</li>
-                <li><strong>예식:</strong> 세례예식 0회, 성찬예식 3회, 헌아식 0회</li>
+                <li><strong>예식:</strong> 세례예식 0회, 결혼예식 1회, 성찬예식 3회, 헌아식 0회</li>
             </ul>
         </div>
 
@@ -644,12 +540,15 @@
             <div style="background: #f8f8f8; padding: 20px; border-radius: 8px;">
                 <h4 style="margin-bottom: 10px; color: var(--secondary-color);">1) 외부 경조사</h4>
                 <ul style="margin-bottom: 20px;">
-                    <li><span style="color:#888;">해당 사항 없음</span></li>
+                    <li><strong>장례식 (1회):</strong> 정재학 목사 모친(지산)</li>
+                    <li><strong>결혼식 (1회):</strong> 정재화 목사 자녀(여수)</li>
                 </ul>
                 <h4 style="margin-bottom: 10px; color: var(--secondary-color);">2) 내부 경조사</h4>
                 <ul>
+                    <li><strong>결혼식 (1회):</strong> 박상민·정미경 자녀 박요한</li>
                     <li><strong>졸업식 (1회):</strong> 최아란</li>
-                    <li style="color:#888;">기타: 장례 0회, 결혼 0회, 돌 0회, 군입대 0회, 임직식 0회</li>
+                    <li><strong>군입대 (1회):</strong> 이형주</li>
+                    <li style="color:#888;">기타: 장례 0회, 돌 0회, 임직식 0회</li>
                 </ul>
             </div>
         </div>
@@ -665,14 +564,14 @@
                     <tr>
                         <td class="center"><strong>내부 행사</strong></td>
                         <td>
-                            AI 활용 세미나(3월), 다음세대 주관예배(5/10월), 부활절/야외예배(4월), 교회 장소 이전(4월), M.T(5월), 맥추감사절(7월), 추수감사절(11월), 성탄/송구영신<br>
+                            신년기도회(1월), 방글라데시 선교·커피배달/부활절/총동문대회(4월), 교회 이전예배/수련회(5월), M.T(6월), 맥추감사절/강단교류예배-온교회(7월), 라오스 선교(9월), 경매 세미나(10월), 추수감사예배/AI 교육(11월), 성탄/송구영신(12월)<br>
                             <span style="display:block; margin-top:5px; color:#5d4037; font-size:0.9em;">※ 기타: 생일 축하, 남성/여성/청소년 모임</span>
                         </td>
                     </tr>
                     <tr>
                         <td class="center"><strong>외부 행사</strong></td>
                         <td>
-                            부천지방회(2월), 선교사를 위한 AI 목회 무료 세미나(3월), 방글라데시 커피/AI 선교(3월), 총동문대회(4월), 교역자회 수련회(10월)
+                            지방회(2월), 총동문대회(4월), 교역자회 수련회(10월), AI 세미나(상시), 인자인 케어 예배(매주)
                         </td>
                     </tr>
                 </table>
@@ -683,7 +582,8 @@
     <!-- 5. 재정결산 -->
     <section id="finance">
         <h2>Ⅴ. 재정 결산 및 예산 보고</h2>
-        <p style="text-align: right; font-size: 0.9em; color: #888; margin-bottom: 20px;">(기준일: 2026년 12월 14일 / 단위: 원)</p>
+        <p style="text-align: right; font-size: 0.9em; color: #888; margin-bottom: 20px;">(기준일: 2026년 12월 18일 / 단위: 원)</p>
+        <p style="text-align: center; font-size: 0.9em; color: #b23a2a; font-weight: 600; margin: -10px 0 20px 0;">※ 12월 18일까지의 장부 기준이며, 12월 말 결산 후 추후 수정됩니다.</p>
 
         <!-- Finance Chart -->
         <div class="chart-row">
@@ -706,8 +606,8 @@
                     <tbody>
                         <tr>
                             <td class="center">감사헌금</td>
-                            <td class="number">8,654,000</td>
                             <td class="number">10,361,000</td>
+                            <td class="number">9,331,014</td>
                         </tr>
                         <tr>
                             <td class="center">전주태평</td>
@@ -722,11 +622,11 @@
                         <tr>
                             <td class="center">성천</td>
                             <td class="number">600,000</td>
-                            <td class="number">600,000</td>
+                            <td class="number">1,200,000</td>
                         </tr>
                         <tr>
                             <td class="center">이선우</td>
-                            <td class="number">600,000</td>
+                            <td class="number">0</td>
                             <td class="number">0</td>
                         </tr>
                         <tr>
@@ -736,20 +636,20 @@
                         </tr>
                         <tr>
                             <td class="center">임성현</td>
-                            <td class="number">400,000</td>
+                            <td class="number">600,000</td>
                             <td class="number">600,000</td>
                         </tr>
                         <tr>
                             <td class="center">잡수익/이자</td>
-                            <td class="number">194,000</td>
                             <td class="number">2,419</td>
+                            <td class="number">2,788</td>
                         </tr>
                     </tbody>
                     <tfoot>
                         <tr>
                             <td class="center">합 계</td>
-                            <td class="number">13,435,378</td>
                             <td class="number">15,763,419</td>
+                            <td class="number">15,333,802</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -780,77 +680,77 @@
                         </tr>
                         <tr>
                             <td class="center">교제비(식대/간식)</td>
-                            <td class="number">4,608,869</td>
-                            <td class="number">3,389,868</td>
                             <td class="number">3,770,368</td>
+                            <td class="number">5,000,000</td>
+                            <td class="number">3,796,560</td>
                             <td class="number">5,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">서무비</td>
-                            <td class="number">4,400</td>
-                            <td class="number">100,000</td>
                             <td class="number">30,300</td>
+                            <td class="number">100,000</td>
+                            <td class="number">36,300</td>
                             <td class="number">100,000</td>
                         </tr>
                         <tr>
                             <td class="center">교육비</td>
-                            <td class="number">114,600</td>
-                            <td class="number">500,000</td>
                             <td class="number">9,500</td>
+                            <td class="number">500,000</td>
+                            <td class="number">8,630</td>
                             <td class="number">500,000</td>
                         </tr>
                         <tr>
                             <td class="center">행사비</td>
-                            <td class="number">111,800</td>
-                            <td class="number">500,000</td>
                             <td class="number">121,800</td>
+                            <td class="number">500,000</td>
+                            <td class="number">6,000</td>
                             <td class="number">500,000</td>
                         </tr>
                         <tr>
                             <td class="center">비품비</td>
-                            <td class="number">672,709</td>
-                            <td class="number">500,000</td>
                             <td class="number">755,350</td>
+                            <td class="number">500,000</td>
+                            <td class="number">746,380</td>
                             <td class="number">500,000</td>
                         </tr>
                         <tr>
                             <td class="center">경조비</td>
-                            <td class="number">1,060,000</td>
-                            <td class="number">1,000,000</td>
                             <td class="number">1,460,000</td>
+                            <td class="number">1,500,000</td>
+                            <td class="number">400,000</td>
                             <td class="number">1,500,000</td>
                         </tr>
                         <tr>
                             <td class="center">강사비</td>
                             <td class="number">200,000</td>
                             <td class="number">500,000</td>
-                            <td class="number">200,000</td>
+                            <td class="number">300,000</td>
                             <td class="number">500,000</td>
                         </tr>
                         <tr>
                             <td class="center">상회비(지방회/총회)</td>
-                            <td class="number">519,000</td>
-                            <td class="number">500,000</td>
                             <td class="number">463,000</td>
+                            <td class="number">1,000,000</td>
+                            <td class="number">509,000</td>
                             <td class="number">1,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">접대비</td>
-                            <td class="number">60,000</td>
-                            <td class="number">1,000,000</td>
+                            <td class="number">0</td>
+                            <td class="number">500,000</td>
                             <td class="number">0</td>
                             <td class="number">500,000</td>
                         </tr>
                         <tr>
                             <td class="center">심방비</td>
-                            <td class="number">84,000</td>
+                            <td class="number">0</td>
                             <td class="number">0</td>
                             <td class="number">0</td>
                             <td class="number">0</td>
                         </tr>
                         <tr>
                             <td class="center">목회비</td>
-                            <td class="number">0</td>
+                            <td class="number">3,600,000</td>
                             <td class="number">3,600,000</td>
                             <td class="number">3,600,000</td>
                             <td class="number">3,600,000</td>
@@ -858,9 +758,16 @@
                         <tr>
                             <td class="center">목회자사례비</td>
                             <td class="number">0</td>
-                            <td class="number">3,600,000</td>
+                            <td class="number">12,000,000</td>
                             <td class="number">0</td>
                             <td class="number">12,000,000</td>
+                        </tr>
+                        <tr>
+                            <td class="center">교역자회비</td>
+                            <td class="number">0</td>
+                            <td class="number">0</td>
+                            <td class="number">120,000</td>
+                            <td class="number">0</td>
                         </tr>
                          <tr>
                             <td class="center">예비비</td>
@@ -873,10 +780,10 @@
                     <tfoot>
                         <tr>
                             <td class="center">합 계</td>
-                            <td class="number">7,435,378</td>
-                            <td class="number">9,923,818</td>
                             <td class="number">16,410,318</td>
-                            <td class="number">31,700,000</td>
+                            <td class="number">32,700,000</td>
+                            <td class="number">15,522,870</td>
+                            <td class="number">32,700,000</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -904,55 +811,55 @@
                     <tbody>
                         <tr>
                             <td class="center">씨앗전기이월금</td>
-                            <td class="number">10,019,502</td>
                             <td class="number">8,918,423</td>
+                            <td class="number">7,294,124</td>
                             <td class="center">라온트리 지원(월세/관리)</td>
-                            <td class="number">14,400,000</td>
-                            <td class="number">14,400,000</td>
+                            <td class="number">19,084,166</td>
+                            <td class="number">24,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">선교헌금</td>
-                            <td class="number">-</td>
+                            <td class="number">0</td>
                             <td class="number">0</td>
                             <td class="center">후원(교역자회/명절/공존)</td>
-                            <td class="number">1,400,000</td>
-                            <td class="number">1,000,000</td>
+                            <td class="number">1,200,000</td>
+                            <td class="number">1,200,000</td>
                         </tr>
                         <tr>
                             <td class="center">씨앗헌금</td>
-                            <td class="number">29,844,000</td>
                             <td class="number">28,672,000</td>
+                            <td class="number">27,558,000</td>
                             <td class="center">선교사후원</td>
-                            <td class="number">350,000</td>
                             <td class="number">0</td>
+                            <td class="number">1,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">목적헌금</td>
-                            <td class="number">240,000</td>
                             <td class="number">0</td>
+                            <td class="number">1,000,000</td>
                             <td class="center">선교비(7가정+α)</td>
-                            <td class="number">8,442,400</td>
                             <td class="number">8,400,000</td>
+                            <td class="number">10,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">일반재정 이관</td>
-                            <td class="number">1,799,424</td>
                             <td class="number">-646,899</td>
+                            <td class="number">-189,068</td>
                             <td class="center">선교회/성경학교/수련회</td>
-                            <td class="number">300,000</td>
-                            <td class="number">500,000</td>
+                            <td class="number">0</td>
+                            <td class="number">1,000,000</td>
                         </tr>
                          <tr>
-                            <td class="center" rowspan="8"></td>
-                            <td class="number" rowspan="8"></td>
-                            <td class="number" rowspan="8"></td>
+                            <td class="center" rowspan="7"></td>
+                            <td class="number" rowspan="7"></td>
+                            <td class="number" rowspan="7"></td>
                             <td class="center">출산/병원비/축하</td>
-                            <td class="number">500,000</td>
+                            <td class="number">1,000,000</td>
                             <td class="number">1,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">선교사/목회자 식사대접</td>
-                            <td class="number">1,257,000</td>
+                            <td class="number">919,500</td>
                             <td class="number">1,000,000</td>
                         </tr>
                         <tr>
@@ -962,42 +869,130 @@
                         </tr>
                          <tr>
                             <td class="center">지역봉사/지방회지원</td>
-                            <td class="number">600,000</td>
-                            <td class="number">1,000,000</td>
+                            <td class="number">500,000</td>
+                            <td class="number">500,000</td>
                         </tr>
                         <tr>
-                            <td class="center">신학생 장학지원</td>
-                            <td class="number">1,000,000</td>
-                            <td class="number">0</td>
-                        </tr>
-                        <tr>
-                            <td class="center">교역자회비/단기선교(방글라데시)</td>
-                            <td class="number">120,000</td>
-                            <td class="number">1,120,000</td>
+                            <td class="center">교역자회비/단기선교(라오스)</td>
+                            <td class="number">500,000</td>
+                            <td class="number">1,500,000</td>
                         </tr>
                         <tr>
                             <td class="center">라온트리사역</td>
-                            <td class="number">1,300,000</td>
+                            <td class="number">0</td>
                             <td class="number">1,000,000</td>
                         </tr>
                         <tr>
                             <td class="center">예비비</td>
-                            <td class="number">-</td>
+                            <td class="number">0</td>
                             <td class="number">2,000,000</td>
                         </tr>
                     </tbody>
                     <tfoot>
                         <tr>
                             <td class="center">합 계</td>
-                            <td class="number">41,902,926</td>
                             <td class="number">36,943,524</td>
+                            <td class="number">35,663,056</td>
                             <td class="center">지출 합계</td>
-                            <td class="number">29,649,400</td>
-                            <td class="number">37,420,000</td>
+                            <td class="number">31,603,666</td>
+                            <td class="number">50,200,000</td>
                         </tr>
                     </tfoot>
                 </table>
-                <p style="font-size: 0.85em; color: #666; margin-top: 5px;">* 병원-최동호, 장학금-박정탁</p>
+                <p style="font-size: 0.85em; color: #666; margin-top: 5px;">* 병원/축하-박상민, 단기선교-라오스(8월)</p>
+            </div>
+        </div>
+
+        <div class="keep-together print-page-break">
+            <h3>4. 지정재정(건축) 보고</h3>
+            <p style="font-size: 0.9em; color: #666; margin-bottom: 8px;">라온트리 건물 매입과 리모델링에 쓰인 재정입니다. (일반·특별재정과 따로 관리)</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">수입 (2026년)</th>
+                            <th colspan="2">지출 (2026년)</th>
+                        </tr>
+                        <tr>
+                            <th>구분</th>
+                            <th>금액</th>
+                            <th>항목</th>
+                            <th>금액</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="center">건축헌금</td>
+                            <td class="number">121,070,000</td>
+                            <td class="center">건물 매입·등기 (낙찰·등기·명도)</td>
+                            <td class="number">61,850,400</td>
+                        </tr>
+                        <tr>
+                            <td class="center">기타 지정헌금</td>
+                            <td class="number">200,000</td>
+                            <td class="center">리모델링 공사·시설·장비·비품</td>
+                            <td class="number">56,690,295</td>
+                        </tr>
+                        <tr>
+                            <td class="center"></td>
+                            <td class="number"></td>
+                            <td class="center">대출이자·관리비·공과금·보험 (4~5월)</td>
+                            <td class="number">2,522,181</td>
+                        </tr>
+                        <tr>
+                            <td class="center"></td>
+                            <td class="number"></td>
+                            <td class="center">차입금 원금 상환</td>
+                            <td class="number">5,000,000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td class="center">수입 합계</td>
+                            <td class="number">121,270,000</td>
+                            <td class="center">지출 합계</td>
+                            <td class="number">126,062,876</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <p style="font-size: 0.85em; color: #666; margin-top: -10px;">* 수입과 지출의 차액: -4,792,876원</p>
+            </div>
+
+            <h3>5. 부채 현황 <small style="font-size:0.75em; color:#888;">(2026년 12월 18일 기준)</small></h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>잔액</th>
+                            <th>비고</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="center">은행 대출</td>
+                            <td class="number">216,000,000</td>
+                            <td class="center">이자는 특별재정(라온트리 지원)에서 지출</td>
+                        </tr>
+                        <tr>
+                            <td class="center">지방회 차입</td>
+                            <td class="number">10,000,000</td>
+                            <td class="center"></td>
+                        </tr>
+                        <tr>
+                            <td class="center">개인 차입금</td>
+                            <td class="number">44,000,000</td>
+                            <td class="center">4명</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td class="center">합 계</td>
+                            <td class="number">270,000,000</td>
+                            <td class="center">2026년 상환: 5,000,000 (10월)</td>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
         </div>
     </section>
@@ -1018,7 +1013,7 @@
                 </tr>
                 <tr>
                     <td class="center"><strong>상반기</strong></td>
-                    <td>신년기도회(1월), 연합비전트립/다음세대 예배(2월), <strong>방글라데시 선교-커피배달(3월)</strong>, 부활절/총동문대회(4월), 야외예배(5월), M.T(6월)</td>
+                    <td>신년기도회(1월), 다음세대 예배/<strong>라오스 단기선교(2월)</strong>, 부활절/총동문대회(4월), 야외예배(5월), M.T(6월)</td>
                 </tr>
                 <tr>
                     <td class="center"><strong>하반기</strong></td>
@@ -1026,7 +1021,7 @@
                 </tr>
                 <tr>
                     <td class="center"><strong>상시</strong></td>
-                    <td>카페 라온트리 운영, <strong>카페를 통한 교회 개척 세미나</strong></td>
+                    <td>카페 라온트리 운영, <strong>카페를 통한 교회 개척 세미나</strong>, <strong>AI 교육</strong>, 방글라데시 선교-커피배달(시기 미정)</td>
                 </tr>
             </table>
         </div>
@@ -1036,6 +1031,80 @@
     <section class="keep-together">
         <h2>Ⅶ. 기타 안건 및 토의</h2>
         <div class="memo-area" contenteditable="true"></div>
+    </section>
+
+    <!-- 부록: 10년 통계 -->
+    <section id="stats" class="print-page-break">
+        <h2>부록. 10년 통계 <small style="font-size:0.6em; color:#888;">(2017–2026)</small></h2>
+        <p style="font-size:0.9em; color:#666; margin-bottom:16px;">제1차~제10차 사무총회록의 보고 숫자를 모았습니다. 2026년 재정(*)은 12월 18일까지의 장부 기준입니다.</p>
+        <div class="st-tiles" id="st-tiles"></div>
+
+        <h3>1. 사람</h3>
+        <div class="st-grid">
+            <div class="st-card keep-together">
+                <h4>재적 인원</h4>
+                <p class="desc">정회원·준회원·교회학교 (명)</p>
+                <div class="st-chart"><canvas id="cMembers"></canvas></div>
+            </div>
+            <div class="st-card keep-together">
+                <h4>신급 분포</h4>
+                <p class="desc">청장년 세례인·구도인 (명)</p>
+                <div class="st-chart"><canvas id="cFaith"></canvas></div>
+            </div>
+            <div class="st-card keep-together">
+                <h4>교회학교 부서별</h4>
+                <p class="desc">유치부~고등부 (명)</p>
+                <div class="st-chart"><canvas id="cSchool"></canvas></div>
+            </div>
+            <div class="st-card keep-together">
+                <h4>후원 선교사</h4>
+                <p class="desc">후원하는 선교사 가정 수</p>
+                <div class="st-chart"><canvas id="cMission"></canvas></div>
+            </div>
+        </div>
+
+        <h3 class="print-page-break">2. 재정</h3>
+        <div class="st-grid">
+            <div class="st-card keep-together">
+                <h4>일반재정 수입 구성</h4>
+                <p class="desc">감사헌금과 외부 후원금 (만 원, 전기이월금 제외)</p>
+                <div class="st-chart"><canvas id="cGenIncome"></canvas></div>
+            </div>
+            <div class="st-card keep-together">
+                <h4>일반재정 수입과 지출</h4>
+                <p class="desc">만 원 · 장부 맞춤용 예비비 제외</p>
+                <div class="st-chart"><canvas id="cGeneral"></canvas></div>
+            </div>
+            <div class="st-card keep-together">
+                <h4>특별재정: 씨앗헌금과 지출</h4>
+                <p class="desc">만 원 · 지출은 차기이월금 제외</p>
+                <div class="st-chart"><canvas id="cSpecial"></canvas></div>
+            </div>
+            <div class="st-card keep-together">
+                <h4>예식</h4>
+                <p class="desc">세례예식·성찬예식 회수</p>
+                <div class="st-chart"><canvas id="cRites"></canvas></div>
+            </div>
+        </div>
+
+        <div class="keep-together print-page-break">
+            <h3>3. 10년 통계표</h3>
+            <div class="table-responsive"><table id="st-table"></table></div>
+        </div>
+
+        <div class="keep-together">
+            <h3>4. 숫자를 읽을 때 알아 둘 것</h3>
+            <ul class="st-notes">
+      <li>각 해 숫자는 그해 사무총회록의 '보고(결산)' 부분에서 가져왔습니다. 2025년은 2025년 회록, 2026년은 지금 만들고 있는 2026년 회록입니다.</li>
+      <li>일반재정 수입은 전기이월금을 뺐습니다. 2017년 회록의 수입 합계 5,595,900원에는 전기이월금 3,070,900원이 들어 있습니다.</li>
+      <li>일반재정 지출은 수입과 지출을 맞추려 넣은 '예비비'를 뺀 실제 지출입니다. 2022년은 예비비 −761,606원을 빼서 13,809,340원, 2023년은 예비비 1,166,844원을 빼서 15,080,058원입니다.</li>
+      <li>외부 후원금은 2019년부터 회록에 '선교 후원금'으로 따로 적혀 있습니다. 2026년은 전주태평 240만, 성광 120만, 성천 120만, 장혜숙 60만, 임성현 60만 원으로 합계 600만 원입니다.</li>
+      <li>특별재정 지출은 표 안의 차기이월금을 뺀 실제 지출입니다(회록 합계 − 차기이월금).</li>
+      <li>2024년 일반재정은 2024년 회록의 원래 숫자(수입 14,458,802원, 지출 13,435,378원)를 썼습니다. 2025년 회록의 '2024년 결산' 칸(수입 13,435,378원, 지출 7,435,378원)과는 다릅니다.</li>
+      <li>2026년 재정은 12월 18일까지의 숫자라서 연말에 바뀝니다. 건축(지정)재정 1억 2,127만 원은 크기가 달라 그래프에서 뺐습니다.</li>
+      <li>2023년은 '제7차 사무총회회의록(2023년).hwp'에 통계표가 없어서, 같은 폴더의 '제7차 사무총회록(2023).hwp'에서 숫자를 가져왔습니다.</li>
+    </ul>
+        </div>
     </section>
 
     <footer>
@@ -1055,7 +1124,7 @@
         data: {
             labels: ['정회원(남)', '정회원(여)', '준회원', '교회학교'],
             datasets: [{
-                data: [11, 7, 3, 7],
+                data: [11, 7, 2, 7],
                 backgroundColor: [
                     '#5d4037', // Coffee Brown
                     '#8d6e63', // Light Brown
@@ -1081,10 +1150,10 @@
     new Chart(ctxFinanceBudget, {
         type: 'bar',
         data: {
-            labels: ['2025년 결산', '2026년 결산', '2027년 예산'],
+            labels: ['2025년 결산', '2026년 결산(12/18)', '2027년 예산'],
             datasets: [{
                 label: '일반재정 지출 규모 (단위: 원)',
-                data: [7435378, 16410318, 31700000],
+                data: [16410318, 15522870, 32700000],
                 backgroundColor: ['#bcaaa4', '#8d6e63', '#5d4037'],
                 borderColor: ['#8d6e63', '#5d4037', '#3e2723'],
                 borderWidth: 1
@@ -1132,26 +1201,113 @@
             });
         }, 1000); // Increased timeout to 1000ms for better stability with fonts
     }
+</script>
 
-    // Hamburger Menu Toggle Logic
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('nav-links');
-    const navItems = document.querySelectorAll('.nav-item');
+<script>
+// 부록: 10년 통계
+(function () {
+const years = ['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'];
+const yearLabels = years.map(y => y === '2026' ? '2026*' : y);
+const D = {
+  regular:   [8, 8, 11, 12, 16, 18, 17, 18, 18, 18],
+  associate: [1, 1, 1, 2, 3, 3, 2, 1, 3, 2],
+  school:    [2, 2, 3, 8, 12, 10, 7, 7, 7, 7],
+  baptized:  [8, 8, 11, 14, 19, 20, 19, 18, 18, 18],
+  seekers:   [0, 0, 0, 0, 0, 1, 2, 1, 3, 2],
+  dept: {
+    '유치부': [1, 1, 1, 3, 6, 4, 3, 3, 3, 2],
+    '유년부': [1, 1, 2, 3, 3, 1, 0, 0, 0, 1],
+    '초등부': [0, 0, 0, 1, 2, 5, 3, 2, 1, 0],
+    '중등부': [0, 0, 0, 0, 0, 0, 1, 2, 3, 3],
+    '고등부': [0, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+  },
+  missionaries: [2, 3, 4, 4, 4, 5, 6, 7, 7, 7],
+  baptisms:   [1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+  communions: [4, 2, 2, 0, 1, 0, 2, 2, 3, 3],
+  thanks:   [2525000, 4458000, 4239000, 3559960, 2744000, 7047734, 10241000, 8654000, 10361000, 9331014],
+  external: [0, 0, 7150000, 5850000, 6000000, 6000000, 6000000, 5800000, 5400000, 6000000],
+  genIncome:  [2525000, 4458000, 11389000, 9409960, 8746021, 13047734, 16246902, 14458802, 15763419, 15333802],
+  genExpense: [9458620, 4372340, 9501669, 9471690, 9272600, 13809340, 15080058, 13435378, 16410318, 15522870],
+  seed:       [9589751, 13643800, 18114000, 18211524, 22835062, 28418800, 31522000, 29844000, 28672000, 27558000],
+  spExpense:  [2920000, 22030000, 17302100, 26648000, 22525379, 32826706, 31416000, 32784503, 29649400, 31603666]
+};
+D.total = D.regular.map((v, i) => v + D.associate[i] + D.school[i]);
 
-    hamburger.addEventListener('click', () => {
-        // open 클래스를 토글하여 CSS 애니메이션 (X 모양) 실행
-        hamburger.classList.toggle('open');
-        // active 클래스를 토글하여 메뉴 패널을 화면에 표시/숨김
-        navLinks.classList.toggle('active');
-    });
+const css = getComputedStyle(document.getElementById('stats'));
+const v = n => css.getPropertyValue(n).trim();
+const S = [v('--series-1'), v('--series-2'), v('--series-3'), v('--series-4'), v('--series-5')];
+const surface = v('--surface-1');
+Chart.defaults.font.family = "'Noto Sans KR', sans-serif";
+Chart.defaults.color = v('--text-secondary');
+Chart.defaults.borderColor = v('--grid');
 
-    // 모바일에서 메뉴 항목 클릭 시 메뉴 닫기
-    navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            hamburger.classList.remove('open');
-            navLinks.classList.remove('active');
-        });
-    });
+const won = n => n.toLocaleString('ko-KR') + '원';
+const man = n => Math.round(n / 10000).toLocaleString('ko-KR');
+const note26 = items => items[0].dataIndex === 9 ? '* 2026년 재정은 12월 18일까지' : '';
+
+const baseOpts = (stacked, unit, fmt) => ({
+  responsive: true, maintainAspectRatio: false, animation: false,
+  interaction: { mode: 'index', intersect: false },
+  plugins: {
+    legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 10, padding: 14, color: v('--text-primary') } },
+    tooltip: {
+      backgroundColor: surface, titleColor: v('--text-primary'), bodyColor: v('--text-primary'),
+      footerColor: v('--text-secondary'), borderColor: v('--border'), borderWidth: 1, padding: 10,
+      usePointStyle: true,
+      callbacks: {
+        label: c => ` ${c.dataset.label}: ${fmt ? fmt(c.raw) : c.raw + unit}`,
+        footer: items => {
+          const lines = [];
+          if (stacked && items.length > 1) lines.push('합계: ' + items.reduce((a, i) => a + i.raw, 0) + unit);
+          return lines;
+        }
+      }
+    }
+  },
+  scales: {
+    x: { stacked, grid: { display: false } },
+    y: { stacked, beginAtZero: true, ticks: { precision: 0, callback: val => fmt ? man(val) : val }, border: { display: false } }
+  }
+});
+
+const bar = (label, data, color) => ({ label, data, backgroundColor: color, borderColor: surface, borderWidth: 2, borderRadius: 4, borderSkipped: 'start', maxBarThickness: 34 });
+const line = (label, data, color) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBorderColor: surface, pointBorderWidth: 2, tension: 0.25 });
+
+new Chart(document.getElementById('cMembers'), { type: 'bar', data: { labels: years, datasets: [bar('정회원', D.regular, S[0]), bar('준회원', D.associate, S[1]), bar('교회학교', D.school, S[2])] }, options: baseOpts(true, '명') });
+new Chart(document.getElementById('cFaith'), { type: 'bar', data: { labels: years, datasets: [bar('세례인', D.baptized, S[0]), bar('구도인', D.seekers, S[1])] }, options: baseOpts(true, '명') });
+new Chart(document.getElementById('cSchool'), { type: 'bar', data: { labels: years, datasets: Object.entries(D.dept).map(([k, d], i) => bar(k, d, S[i])) }, options: baseOpts(true, '명') });
+const mOpts = baseOpts(false, '가정'); mOpts.plugins.legend.display = false;
+new Chart(document.getElementById('cMission'), { type: 'bar', data: { labels: years, datasets: [bar('후원 선교사', D.missionaries, S[0])] }, options: mOpts });
+
+const fin = (stacked) => { const o = baseOpts(stacked, '', won); o.plugins.tooltip.callbacks.footer = items => { const l = []; if (stacked) l.push('합계: ' + won(items.reduce((a, i) => a + i.raw, 0))); const n = note26(items); if (n) l.push(n); return l; }; o.scales.x.ticks = { callback: (val, i) => yearLabels[i] }; return o; };
+new Chart(document.getElementById('cGenIncome'), { type: 'bar', data: { labels: years, datasets: [bar('감사헌금', D.thanks, S[0]), bar('외부 후원금', D.external, S[1])] }, options: fin(true) });
+new Chart(document.getElementById('cGeneral'), { type: 'line', data: { labels: years, datasets: [line('수입', D.genIncome, S[0]), line('지출', D.genExpense, S[1])] }, options: fin(false) });
+new Chart(document.getElementById('cSpecial'), { type: 'line', data: { labels: years, datasets: [line('씨앗헌금', D.seed, S[0]), line('특별재정 지출', D.spExpense, S[1])] }, options: fin(false) });
+new Chart(document.getElementById('cRites'), { type: 'bar', data: { labels: years, datasets: [bar('세례예식', D.baptisms, S[0]), bar('성찬예식', D.communions, S[1])] }, options: baseOpts(false, '회') });
+
+// 숫자 타일
+const sum = a => a.reduce((x, y) => x + y, 0);
+const tiles = [
+  { label: '재적 인원 (2026)', value: D.total[9] + '<small>명</small>', delta: `2017년 ${D.total[0]}명 → 가장 많던 해 ${Math.max(...D.total)}명` },
+  { label: '정회원 (2026)', value: D.regular[9] + '<small>명</small>', delta: `2017년 ${D.regular[0]}명에서 ${D.regular[9] - D.regular[0]}명 늘어남` },
+  { label: '후원 선교사 (2026)', value: D.missionaries[9] + '<small>가정</small>', delta: `2017년 ${D.missionaries[0]}가정에서 시작` },
+  { label: '10년간 씨앗헌금 합계', value: (sum(D.seed) / 1e8).toFixed(2) + '<small>억 원</small>', delta: `2017년 ${man(D.seed[0])}만 원 → 2026년 ${man(D.seed[9])}만 원*` }
+];
+document.getElementById('st-tiles').innerHTML = tiles.map(t => `<div class="st-tile"><div class="label">${t.label}</div><div class="value">${t.value}</div><div class="delta">${t.delta}</div></div>`).join('');
+
+// 표
+const rows = [
+  ['정회원(명)', D.regular], ['준회원(명)', D.associate], ['교회학교(명)', D.school], ['재적 합계(명)', D.total],
+  ['세례인(명)', D.baptized], ['구도인(명)', D.seekers], ['후원 선교사(가정)', D.missionaries],
+  ['세례예식(회)', D.baptisms], ['성찬예식(회)', D.communions],
+  ['감사헌금(원)', D.thanks], ['외부 후원금(원)', D.external], ['일반재정 수입(원)', D.genIncome], ['일반재정 지출(원)', D.genExpense],
+  ['씨앗헌금(원)', D.seed], ['특별재정 지출(원)', D.spExpense]
+];
+document.getElementById('st-table').innerHTML =
+  '<thead><tr><th>항목</th>' + yearLabels.map(y => `<th>${y}</th>`).join('') + '</tr></thead><tbody>' +
+  rows.map(([k, a]) => `<tr><td>${k}</td>${a.map(n => `<td>${n.toLocaleString('ko-KR')}</td>`).join('')}</tr>`).join('') + '</tbody>';
+
+})();
 </script>
 
 </body>
