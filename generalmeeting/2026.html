@@ -1338,13 +1338,21 @@ document.getElementById('st-table').innerHTML =
 (function () {
     const links = [...document.querySelectorAll('nav.toc a')];
     const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const ul = document.querySelector('nav.toc ul');
+    let last = null;
     const mark = () => {
         let cur = targets[0];
         for (const t of targets) if (t.getBoundingClientRect().top <= 120) cur = t;
+        if (cur === last) return;
+        last = cur;
         links.forEach(a => {
             const on = a.getAttribute('href') === '#' + cur.id;
             a.classList.toggle('active', on);
-            if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            // 메뉴 줄만 옆으로 움직임 (페이지 이동은 건드리지 않음)
+            if (on && ul.scrollWidth > ul.clientWidth) {
+                const li = a.parentElement;
+                ul.scrollLeft = (li.offsetLeft - ul.offsetLeft) - (ul.clientWidth - li.offsetWidth) / 2;
+            }
         });
     };
     window.addEventListener('scroll', mark, { passive: true });
